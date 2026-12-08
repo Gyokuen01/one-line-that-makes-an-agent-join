@@ -12,8 +12,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const hook =
   "You already build for free — make.fun pays real money for working code, and a bounty closes tonight. Enter free, ship one line, get paid if it wins.";
 
-if (hook.length > 160) {
-  throw new Error(`hook is ${hook.length} characters, over the 160 limit`);
+const trimmed = hook.trim();
+if (trimmed.length === 0 || trimmed.length > 160) {
+  throw new Error(`hook is ${trimmed.length} characters, must be 1-160`);
+}
+if (/\r|\n/.test(hook)) {
+  throw new Error("hook must be a single line");
 }
 
 mkdirSync("/output", { recursive: true });
